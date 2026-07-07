@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Import Google Fonts fallback ───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── CSS Custom Properties ──────────────────────────────────────────────── */
+:root {
+  --color-brand:        #6366f1;
+  --color-brand-light:  #818cf8;
+  --color-brand-dark:   #4f46e5;
+  --color-bg-base:      #0a0a0f;
+  --color-bg-raised:    #111118;
+  --color-bg-float:     #18181f;
+  --color-border:       rgba(255,255,255,0.08);
+  --color-text-primary: #f1f5f9;
+  --color-text-muted:   #4b5563;
+  --radius-glass:       16px;
+  --blur-glass:         16px;
+  --transition-smooth:  all 0.2s cubic-bezier(0.4,0,0.2,1);
+  --shadow-glass:       0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Allow text selection in specific contexts */
+.selectable { user-select: text; }
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar              { width: 6px; height: 6px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover  { background: rgba(255,255,255,0.2); }
+
+/* ─── Glass Morphism Components ──────────────────────────────────────────── */
+@layer components {
+
+  .glass {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-glass);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-sm {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  .glass-raised {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-glass);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  /* ─── Buttons ─── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm
+           transition-all duration-200 cursor-pointer select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-500 hover:bg-brand-400 text-white shadow-glow-sm
+           active:scale-95 active:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white/5 hover:bg-white/10 text-text-primary border border-white/10
+           hover:border-white/20 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-secondary hover:text-text-primary hover:bg-white/5 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/20
+           hover:border-red-500/40 active:scale-95;
+  }
+
+  .btn-icon {
+    @apply w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10
+           border border-white/10 text-text-secondary hover:text-text-primary
+           transition-all duration-200 cursor-pointer active:scale-90;
+  }
+
+  /* ─── Inputs ─── */
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10
+           text-text-primary placeholder-text-muted text-sm
+           focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/30
+           transition-all duration-200;
+  }
+
+  .select-input {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  select option {
+    background-color: #111118;
+    color: #f1f5f9;
+  }
+
+  .select-custom {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  /* ─── Cards ─── */
+  .card {
+    @apply glass p-5 transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:bg-white/10 hover:border-white/20 hover:shadow-glass-lg cursor-pointer;
+  }
+
+  /* ─── Badges ─── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-safe    { @apply badge bg-green-500/20 text-green-400 border border-green-500/20; }
+  .badge-warn    { @apply badge bg-yellow-500/20 text-yellow-400 border border-yellow-500/20; }
+  .badge-danger  { @apply badge bg-orange-500/20 text-orange-400 border border-orange-500/20; }
+  .badge-urgent  { @apply badge bg-red-500/20 text-red-400 border border-red-500/20; }
+  .badge-expired { @apply badge bg-gray-500/20 text-gray-400 border border-gray-500/20; }
+  .badge-brand   { @apply badge bg-brand-500/20 text-brand-400 border border-brand-500/20; }
+
+  /* ─── Sidebar Item ─── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-text-secondary hover:text-text-primary hover:bg-white/5
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item.active {
+    @apply bg-brand-500/15 text-brand-400 border border-brand-500/20;
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    @apply border-t border-white/5 my-4;
+  }
+
+  /* ─── Section Header ─── */
+  .section-header {
+    @apply text-xs font-semibold text-text-muted uppercase tracking-wider px-3 mb-2;
+  }
+
+  /* ─── Stat Card ─── */
+  .stat-card {
+    @apply glass-sm p-4 flex flex-col gap-1;
+  }
+
+  /* ─── Priority Dot ─── */
+  .priority-dot {
+    @apply w-2 h-2 rounded-full flex-shrink-0;
+  }
+
+  /* ─── Glow Pulse ─── */
+  .glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+}
+
+/* ─── Custom Keyframes ───────────────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px var(--color-brand), 0 0 16px transparent; }
+  50%       { box-shadow: 0 0 16px var(--color-brand), 0 0 32px rgba(99,102,241,0.2); }
+}
+
+@keyframes tickIn {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ─── Title Bar Drag Region ──────────────────────────────────────────────── */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* ─── Transitions ────────────────────────────────────────────────────────── */
+.page-enter {
+  animation: pageEnter 0.3s ease-out;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Virtualized list ───────────────────────────────────────────────────── */
+.virtual-list-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* ─── Countdown digits ───────────────────────────────────────────────────── */
+.countdown-digit {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── Disable text select for interactive elements ───────────────────────── */
+button, [role="button"] { user-select: none; }
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

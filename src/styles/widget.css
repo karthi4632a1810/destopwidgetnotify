@@ -1,0 +1,257 @@
+/* Widget-specific styles for the floating window */
+
+/* ─── Widget Root ────────────────────────────────────────────────────────── */
+.widget-root {
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─── Widget Glass Shell ─────────────────────────────────────────────────── */
+.widget-shell {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  box-shadow:
+    0 24px 64px rgba(0,0,0,0.6),
+    0 2px 8px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.widget-shell.theme-glass {
+  background: rgba(10, 10, 20, 0.82);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+}
+
+.widget-shell.theme-transparent {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.widget-shell.theme-solid {
+  background: #0b0b14 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.widget-shell.theme-dark {
+  background: rgba(11, 11, 20, 0.95) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.widget-shell.theme-black {
+  background: #000000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.8) !important;
+}
+
+/* ─── Widget Header ──────────────────────────────────────────────────────── */
+.widget-header {
+  flex-shrink: 0;
+  padding: 10px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  -webkit-app-region: drag;
+  cursor: move;
+}
+
+.widget-header > * { -webkit-app-region: no-drag; }
+
+.widget-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: -0.01em;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-app-region: drag;
+}
+
+/* ─── Widget Content ─────────────────────────────────────────────────────── */
+.widget-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.widget-content::-webkit-scrollbar       { width: 4px; }
+.widget-content::-webkit-scrollbar-track { background: transparent; }
+.widget-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+/* ─── Countdown Card ─────────────────────────────────────────────────────── */
+.countdown-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-card:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Urgency Indicator Accents on the Left */
+.countdown-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.countdown-card.status-safe::after {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981cc;
+}
+
+.countdown-card.status-warn::after {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0bcc;
+}
+
+.countdown-card.status-danger::after {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444cc;
+}
+
+.countdown-card.status-urgent::after {
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444ff;
+  animation: urgentGlow 1.5s ease-in-out infinite alternate;
+}
+
+.countdown-card.status-urgent {
+  animation: urgentPulse 2s ease-in-out infinite;
+}
+
+.countdown-card.status-expired::after {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.countdown-card.status-expired {
+  background: rgba(255, 255, 255, 0.01) !important;
+  border-color: rgba(255, 255, 255, 0.03) !important;
+  opacity: 0.55;
+}
+
+.countdown-card.status-blink {
+  animation: blinkCard 1s ease-in-out infinite;
+}
+
+/* ─── Time Units Display ─────────────────────────────────────────────────── */
+.time-units {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.time-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  padding: 6px 2px 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.01), 0 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.time-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.time-label {
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.32);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 3.5px;
+}
+
+/* Compact mode modifiers */
+.widget-compact .time-units { gap: 4px; margin-top: 6px; }
+.widget-compact .time-unit { padding: 4px 2px 3px; border-radius: 6px; }
+.widget-compact .time-value { font-size: 14px; }
+.widget-compact .countdown-card { padding: 8px 10px; margin-bottom: 5px; }
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes urgentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+  50%       { box-shadow: 0 0 10px 1px rgba(239,68,68,0.15); }
+}
+
+@keyframes urgentGlow {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@keyframes blinkCard {
+  0%, 100% { opacity: 1; border-color: rgba(239,68,68,0.3); }
+  50%       { opacity: 0.7; border-color: rgba(239,68,68,0.6); }
+}
+
+/* ─── Missing CSV warning ────────────────────────────────────────────────── */
+.widget-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ─── Widget resize handle ───────────────────────────────────────────────── */
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: se-resize;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.widget-shell:hover .resize-handle { opacity: 0.5; }

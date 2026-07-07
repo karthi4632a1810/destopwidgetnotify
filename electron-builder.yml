@@ -1,0 +1,46 @@
+appId: com.widgetalert.app
+productName: WidgetAlert
+copyright: Copyright © 2024 WidgetAlert
+
+directories:
+  output: dist-electron
+  buildResources: public
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - node_modules/**/*
+  - package.json
+
+extraResources:
+  - from: src/assets/sounds
+    to: sounds
+    filter:
+      - "**/*.mp3"
+      - "**/*.wav"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: public/icon.ico
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: WidgetAlert
+  installerIcon: public/icon.ico
+  uninstallerIcon: public/icon.ico
+
+publish: null
+
+asar: true
+compression: normal
